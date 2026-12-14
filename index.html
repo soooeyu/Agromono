@@ -12,360 +12,217 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
+        // Tailwind colors: forest and emerald = avocado greens, lf = light scale for the live section
         tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        forest: {
-                            950: '#040d07',
-                            900: '#08180e',
-                            850: '#0b2214',
-                            800: '#0f2e1b',
-                            700: '#164227',
-                            600: '#1f5c36',
-                            500: '#2b7a48',
-                            400: '#45a86a',
-                            300: '#74d196',
-                            200: '#adebc3',
-                            100: '#dcf7e5',
-                        }
-                    }
+            theme: { extend: {
+                fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                colors: {
+                    emerald: { 50:'#f8feeb', 100:'#effecd', 200:'#e0fc9e', 300:'#cbfb5a', 400:'#aeef18', 500:'#8bc405', 600:'#6b9704', 700:'#567903', 800:'#466203', 900:'#3a5202' },
+                    forest: { 950:'#0b0f02', 900:'#141b05', 850:'#1d2607', 800:'#273409', 700:'#384a0e', 600:'#4e6714', 500:'#68881d', 400:'#92ba33', 300:'#bce263', 200:'#ddf6a2', 100:'#f1fcd7' },
+                    lf: { 950:'#f6f9f0', 900:'#f1f7e3', 850:'#ebf4d8', 800:'#e4efcc', 700:'#dbeab8', 600:'#bcd680', 500:'#92ba33', 400:'#5a7812', 300:'#68881d', 200:'#384a0e', 100:'#273409' }
                 }
-            }
+            } }
         }
     </script>
 
     <style>
-        /* =====================================================================
-           DUAL-THEME ARCHITECTURE:
-           1. Default (Live Monitor): Monochromatic Dark Forest & Emerald Green
-           2. Simulation Mode (.theme-sim): Crisp White & Botanical Green Lab
-           ===================================================================== */
-        :root {
-            --bg-primary: #040d07;
-            --bg-panel: #08180e;
-            --border-line: #164227;
-            --accent-bright: #45a86a;
-            --accent-glow: rgba(69, 168, 106, 0.25);
-        }
-
+        /* Page */
+        html { scroll-behavior: smooth; }
         body {
-            background-color: var(--bg-primary);
-            color: #dcf7e5;
-            background-image: 
-                linear-gradient(to right, rgba(22, 66, 39, 0.22) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(22, 66, 39, 0.22) 1px, transparent 1px);
-            background-size: 32px 32px;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            background: #eef3d9 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'><rect width='1440' height='900' fill='%23eef3d9'/><path d='M0 160 C240 60 480 260 720 160 S1200 60 1440 180 V0 H0Z' fill='%23e0e9bd'/><path d='M0 340 C300 240 540 440 840 320 S1250 240 1440 360 V0 H0Z' fill='%23cfdc9a' fill-opacity='.7'/><path d='M0 560 C260 460 560 700 900 560 S1240 480 1440 600 V900 H0Z' fill='%23b9cc73' fill-opacity='.6'/><path d='M0 730 C320 650 600 830 960 730 S1280 670 1440 750 V900 H0Z' fill='%23a0b85a' fill-opacity='.7'/></svg>") center / cover no-repeat fixed;
+            color: #253307;
         }
-
-        /* Simulation Mode: Crisp White & Botanical Green Theme */
-        body.theme-sim {
-            background-color: #f4f9f6;
-            color: #0f2e1b;
-            background-image: 
-                linear-gradient(to right, rgba(43, 122, 72, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(43, 122, 72, 0.08) 1px, transparent 1px);
-            background-size: 28px 28px;
-        }
-
-        /* Live Monitor Dark Monochromatic Panels */
-        .ag-panel {
-            background: linear-gradient(180deg, rgba(11, 34, 20, 0.92) 0%, rgba(8, 24, 14, 0.96) 100%);
-            border: 1px solid #164227;
-            box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(116, 209, 150, 0.08);
-            backdrop-filter: blur(8px);
-        }
-
-        .ag-panel-active {
-            border-color: #45a86a;
-            box-shadow: 0 0 20px rgba(69, 168, 106, 0.15), inset 0 1px 0 0 rgba(116, 209, 150, 0.18);
-        }
-
-        /* Simulation Lab White & Green Panels */
-        .sim-panel {
-            background: #ffffff;
-            border: 1px solid #cde7d6;
-            box-shadow: 0 6px 20px -4px rgba(15, 46, 27, 0.07), 0 1px 3px rgba(15, 46, 27, 0.04);
-        }
-
-        /* Dark Mode Range Sliders */
-        input[type="range"].ag-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 6px;
-            background: #0f2e1b;
-            border-radius: 999px;
-            border: 1px solid #1f5c36;
-            outline: none;
-        }
-
-        input[type="range"].ag-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #74d196;
-            border: 2px solid #040d07;
-            box-shadow: 0 0 10px rgba(116, 209, 150, 0.6);
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-
-        input[type="range"].ag-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-            background: #adebc3;
-        }
-
-        /* Simulation White-Theme Range Sliders */
-        input[type="range"].sim-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 7px;
-            background: #e2f2e8;
-            border-radius: 999px;
-            border: 1px solid #b5dec4;
-            outline: none;
-        }
-
-        input[type="range"].sim-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background: #1f5c36;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(31, 92, 54, 0.35);
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-
-        input[type="range"].sim-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-            background: #2b7a48;
-        }
-
-        /* Animated Water Tank Waves */
-        @keyframes waveFlow {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .water-wave-back {
-            animation: waveFlow 7s linear infinite;
-        }
-
-        .water-wave-front {
-            animation: waveFlow 4.5s linear infinite;
-        }
-
-        /* Flow Pipeline Pulse Animation */
-        @keyframes pipeFlow {
-            0% { stroke-dashoffset: 24; }
-            100% { stroke-dashoffset: 0; }
-        }
-
-        .pipe-flowing {
-            stroke-dasharray: 6 6;
-            animation: pipeFlow 0.8s linear infinite;
-        }
-
-        /* Custom Scrollbars */
-        .ag-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .ag-scroll::-webkit-scrollbar-track {
-            background: #040d07;
-            border-radius: 4px;
-        }
-        .ag-scroll::-webkit-scrollbar-thumb {
-            background: #1f5c36;
-            border-radius: 4px;
-        }
-
-        .sim-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .sim-scroll::-webkit-scrollbar-track {
-            background: #eef7f1;
-            border-radius: 4px;
-        }
-        .sim-scroll::-webkit-scrollbar-thumb {
-            background: #9ad1b0;
-            border-radius: 4px;
-        }
+        /* White cards */
+        .sim-panel, .ag-panel { background: #fff; border: 1px solid #e1ecc8; box-shadow: 0 6px 20px -4px rgba(39,52,9,0.07), 0 1px 3px rgba(39,52,9,0.04); }
+        /* Sliders */
+        input[type="range"].sim-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 7px; background: #eef5df; border-radius: 999px; border: 1px solid #d5e6ad; outline: none; }
+        input[type="range"].sim-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 19px; height: 19px; border-radius: 50%; background: #4e6714; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(78,103,20,0.35); cursor: pointer; }
+        /* Explanation popups */
+        .part-card .popup { display: none; }
+        .part-card:hover .popup, .part-card.open .popup { display: block; }
+        /* Tank waves */
+        @keyframes waveFlow { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .water-wave-back { animation: waveFlow 7s linear infinite; }
+        .water-wave-front { animation: waveFlow 4.5s linear infinite; }
+        /* Moving pipe lines */
+        @keyframes pipeFlow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+        .pipe-flowing { stroke-dasharray: 6 6; animation: pipeFlow 0.8s linear infinite; }
+        /* Log scrollbar */
+        .sim-scroll::-webkit-scrollbar { width: 6px; }
+        .sim-scroll::-webkit-scrollbar-track { background: #f5f9ec; border-radius: 4px; }
+        .sim-scroll::-webkit-scrollbar-thumb { background: #c5db90; border-radius: 4px; }
     </style>
 </head>
-<body id="app-body" class="min-h-screen antialiased selection:bg-forest-500 selection:text-forest-950">
+<body class="min-h-screen antialiased">
 
-    <!-- Top Status Toast Notification Banner (Replaces alert()) -->
+    
+    <!-- Pop-up messages -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Main Container -->
+    
+    <!-- Page -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
 
-        <!-- ===================================================================
-             UNIFIED HEADER WITH INTERFACE SWITCHER (LIVE MONITOR vs SIMULATION)
-             =================================================================== -->
-        <header id="main-header" class="ag-panel rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-all duration-300">
-            <div class="flex items-center gap-3.5">
-                <!-- Geometric Agritech Emblem -->
-                <div id="header-emblem" class="w-11 h-11 rounded-xl bg-forest-800 border border-forest-500/60 flex items-center justify-center shadow-inner shrink-0 transition-colors">
-                    <svg id="header-emblem-icon" class="w-6 h-6 text-forest-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12v6m0-6c-1.5-2-4-2-4-2s0 2.5 2 4m2-2c1.5-2 4-2 4-2s0 2.5-2 4" />
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <h1 id="header-title" class="text-lg sm:text-xl font-bold tracking-tight text-forest-100">
-                            AGROMONO
-                        </h1>
-                        <span id="system-health-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-forest-800 text-forest-300 border border-forest-600">
-                            <span id="system-health-dot" class="w-1.5 h-1.5 rounded-full bg-forest-300 animate-pulse"></span>
-                            <span id="system-health-text">TELEMETRY ONLINE</span>
-                        </span>
+        
+        <!-- Banner: add later -->
+
+        <!-- Tabs -->
+        <nav class="flex items-end gap-1 border-b border-emerald-300 overflow-x-auto">
+            <button data-tab="introduction" onclick="showTab('introduction')" class="px-4 py-2.5 rounded-t-xl text-sm font-medium border border-transparent text-forest-700 hover:bg-emerald-100 whitespace-nowrap">Introduction</button>
+            <button data-tab="live" onclick="showTab('live')" class="px-4 py-2.5 rounded-t-xl text-sm font-medium border border-transparent text-forest-700 hover:bg-emerald-100 whitespace-nowrap">AgroMono Live</button>
+            <button data-tab="simulation" onclick="showTab('simulation')" class="px-4 py-2.5 rounded-t-xl text-sm font-medium border border-transparent text-forest-700 hover:bg-emerald-100 whitespace-nowrap">AgroMono Simulation</button>
+            <button data-tab="explanation" onclick="showTab('explanation')" class="px-4 py-2.5 rounded-t-xl text-sm font-medium border border-transparent text-forest-700 hover:bg-emerald-100 whitespace-nowrap">Explanation</button>
+        </nav>
+
+        <!-- Introduction -->
+        <section id="introduction" class="sim-panel rounded-2xl p-5 space-y-6">
+            <h2 class="text-xl font-bold text-forest-900">Introduction</h2>
+            <p class="text-sm text-forest-700/80">Intro paragraph: to be added.</p>
+
+            <!-- Purpose of the project -->
+            <div>
+                <h3 class="text-base font-bold text-forest-900">Purpose of the Project</h3>
+                <p class="text-sm text-forest-700/80 mt-1">To be added.</p>
+            </div>
+
+            <!-- How to use the website -->
+            <div>
+                <h3 class="text-base font-bold text-forest-900">How to Use the Website</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h4 class="text-sm font-bold text-forest-900">Tutorial 1</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">To be added.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h4 class="text-sm font-bold text-forest-900">Tutorial 2</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">To be added.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h4 class="text-sm font-bold text-forest-900">Tutorial 3</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">To be added.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Right Header Controls: Primary Interface Switcher + Mode Toggle -->
-            <div class="flex flex-wrap items-center gap-3">
-                <!-- PRIMARY INTERFACE MODE SWITCHER: LIVE MONITOR vs SIMULATION LAB -->
-                <div id="interface-switcher-box" class="bg-forest-950 p-1 rounded-xl border border-forest-700 flex items-center">
-                    <button id="tab-live-btn" onclick="switchInterface('LIVE')" class="px-3.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-all bg-forest-400 text-forest-950 shadow flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-forest-950 animate-pulse"></span>
-                        LIVE MONITOR
-                    </button>
-                    <button id="tab-sim-btn" onclick="switchInterface('SIMULATION')" class="px-3.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-all text-forest-300/75 hover:text-forest-100 flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                        </svg>
-                        SIMULATION LAB
-                    </button>
+        
+        <!-- AgroMono Live -->
+        <main id="live" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl font-bold text-black">AgroMono Live</h2>
+                <div class="flex items-center gap-3">
+                    <span id="last-refresh" class="text-xs font-mono text-lf-300">Updated: --:--:--</span>
+                    <button id="refresh-btn" onclick="refreshSignals()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-lf-400 hover:bg-lf-300 text-lf-950 transition disabled:opacity-60">REFRESH SIGNALS</button>
                 </div>
             </div>
-        </header>
 
-        <!-- ===================================================================
-             INTERFACE 1: LIVE MONITOR VIEW (DARK FOREST & EMERALD MONOCHROME)
-             Clean sensor telemetry + hydraulic control (No camera hardware)
-             =================================================================== -->
-        <main id="live-monitor-view" class="space-y-6">
-
-            <!-- Top Row: 3 Core Sensor Telemetry Cards (Temperature, Water Tank, UV Presence) -->
+            
             <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                <!-- 1. TEMPERATURE MONITORING CARD -->
+                
+                <!-- Temperature -->
                 <div class="ag-panel rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-forest-300">
-                                <svg class="w-4 h-4 text-forest-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <div class="flex items-center gap-2 text-lf-300">
+                                <svg class="w-4 h-4 text-lf-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
                                 </svg>
                                 <span class="text-xs font-mono uppercase tracking-wider font-semibold">Ambient Canopy Temp</span>
                             </div>
-                            <span id="temp-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-800 text-forest-200 border border-forest-500">
+                            <span id="temp-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-800 text-lf-200 border border-lf-500">
                                 OPTIMAL
                             </span>
                         </div>
 
                         <div class="mt-4 flex items-baseline justify-between">
                             <div class="flex items-baseline gap-1">
-                                <span id="temp-value" class="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-forest-100">24.6</span>
-                                <span class="text-xl font-mono text-forest-400">°C</span>
+                                <span id="temp-value" class="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-lf-100">24.6</span>
+                                <span class="text-xl font-mono text-lf-400">°C</span>
                             </div>
-                            <div class="text-right font-mono text-xs text-forest-300/75 space-y-0.5">
-                                <div>MIN: <span id="temp-min" class="text-forest-200">19.2°C</span></div>
-                                <div>MAX: <span id="temp-max" class="text-forest-200">26.4°C</span></div>
+                            <div class="text-right font-mono text-xs text-lf-300/75 space-y-0.5">
+                                <div>MIN: <span id="temp-min" class="text-lf-200">19.2°C</span></div>
+                                <div>MAX: <span id="temp-max" class="text-lf-200">26.4°C</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Live SVG Sparkline Chart -->
-                    <div class="mt-5 pt-3 border-t border-forest-800">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-forest-400 mb-1.5">
+                    
+                    <div class="mt-5 pt-3 border-t border-lf-800">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-lf-400 mb-1.5">
                             <span>THERMAL TREND (20 SAMPLES)</span>
                             <span id="temp-threshold-indicator">HEAT WARN &gt; 28.0°C</span>
                         </div>
-                        <div class="w-full h-20 bg-forest-950/80 rounded-xl border border-forest-800/90 p-1.5 overflow-hidden relative">
+                        <div class="w-full h-20 bg-lf-950/80 rounded-xl border border-lf-800/90 p-1.5 overflow-hidden relative">
                             <svg id="temp-sparkline" class="w-full h-full" viewBox="0 0 280 64" preserveAspectRatio="none">
                                 <defs>
                                     <linearGradient id="tempAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#45a86a" stop-opacity="0.45" />
-                                        <stop offset="100%" stop-color="#08180e" stop-opacity="0.0" />
+                                        <stop offset="0%" stop-color="#92ba33" stop-opacity="0.45" />
+                                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
                                     </linearGradient>
                                 </defs>
-                                <line id="spark-threshold-line" x1="0" y1="20" x2="280" y2="20" stroke="#74d196" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+                                <line id="spark-threshold-line" x1="0" y1="20" x2="280" y2="20" stroke="#68881d" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
                                 <path id="spark-area" d="" fill="url(#tempAreaGrad)" />
-                                <path id="spark-line" d="" fill="none" stroke="#74d196" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                                <circle id="spark-dot" cx="280" cy="32" r="3.5" fill="#dcf7e5" stroke="#040d07" stroke-width="1.5" />
+                                <path id="spark-line" d="" fill="none" stroke="#68881d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle id="spark-dot" cx="280" cy="32" r="3.5" fill="#273409" stroke="#ffffff" stroke-width="1.5" />
                             </svg>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. UV PRESENCE LEVEL DETECTION CARD -->
+                
+                <!-- UV -->
                 <div class="ag-panel rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-forest-300">
-                                <svg class="w-4 h-4 text-forest-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <div class="flex items-center gap-2 text-lf-300">
+                                <svg class="w-4 h-4 text-lf-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <circle cx="12" cy="12" r="4" />
                                     <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                                 </svg>
                                 <span class="text-xs font-mono uppercase tracking-wider font-semibold">UV Presence Detection</span>
                             </div>
-                            <span class="text-xs font-mono text-forest-400">SENSOR UV-B/A</span>
+                            <span class="text-xs font-mono text-lf-400">SENSOR UV-B/A</span>
                         </div>
 
                         <div class="mt-4">
                             <div class="flex items-center justify-between gap-3">
                                 <div>
-                                    <div class="text-[11px] font-mono uppercase tracking-widest text-forest-400 mb-1">DETECTED UV STATE</div>
-                                    <div id="uv-state-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-forest-500/20 text-forest-200 border-2 border-forest-400 shadow-[0_0_18px_rgba(69,168,106,0.22)]">
-                                        <span id="uv-state-dot" class="w-3 h-3 rounded-full bg-forest-300"></span>
+                                    <div class="text-[11px] font-mono uppercase tracking-widest text-lf-400 mb-1">DETECTED UV STATE</div>
+                                    <div id="uv-state-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-lf-500/20 text-lf-200 border-2 border-lf-400 shadow-[0_0_18px_rgba(146,186,51,0.22)]">
+                                        <span id="uv-state-dot" class="w-3 h-3 rounded-full bg-lf-300"></span>
                                         <span id="uv-state-label">OPTIMAL</span>
                                     </div>
                                 </div>
                                 <div class="text-right font-mono">
-                                    <div class="text-2xl sm:text-3xl font-bold text-forest-100"><span id="uv-index-val">5.4</span></div>
-                                    <div class="text-xs text-forest-400">UV INDEX</div>
+                                    <div class="text-2xl sm:text-3xl font-bold text-lf-100"><span id="uv-index-val">5.4</span></div>
+                                    <div class="text-xs text-lf-400">UV INDEX</div>
                                 </div>
                             </div>
 
-                            <!-- 3-Tier Monochromatic Segmented Indicator Bar -->
+                            
                             <div class="mt-4 grid grid-cols-3 gap-1.5">
-                                <div id="uv-seg-low" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-800 bg-forest-950/70 text-forest-400/50 transition-all">
+                                <div id="uv-seg-low" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-800 bg-lf-950/70 text-lf-400/50 transition-all">
                                     LOW
                                 </div>
-                                <div id="uv-seg-optimal" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-400 bg-forest-700/50 text-forest-100 shadow-sm transition-all">
+                                <div id="uv-seg-optimal" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-400 bg-lf-700/50 text-lf-100 shadow-sm transition-all">
                                     OPTIMAL
                                 </div>
-                                <div id="uv-seg-high" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-800 bg-forest-950/70 text-forest-400/50 transition-all">
+                                <div id="uv-seg-high" class="py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-800 bg-lf-950/70 text-lf-400/50 transition-all">
                                     HIGH
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-forest-800">
-                        <div class="p-2.5 rounded-xl bg-forest-950/90 border border-forest-800 flex items-start gap-2.5">
-                            <svg class="w-4 h-4 text-forest-300 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <div class="mt-4 pt-3 border-t border-lf-800">
+                        <div class="p-2.5 rounded-xl bg-lf-950/90 border border-lf-800 flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-lf-300 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div class="text-xs leading-relaxed">
-                                <span class="font-mono font-semibold text-forest-200 block" id="uv-action-title">PHOTOSYNTHESIS PEAK</span>
-                                <span class="text-forest-300/80" id="uv-action-desc">Balanced solar radiation. Standard evapotranspiration watering schedule active.</span>
+                                <span class="font-mono font-semibold text-lf-200 block" id="uv-action-title">PHOTOSYNTHESIS PEAK</span>
+                                <span class="text-lf-300/80" id="uv-action-desc">Balanced solar radiation. Standard evapotranspiration watering schedule active.</span>
                             </div>
                         </div>
                     </div>
@@ -373,206 +230,207 @@
 
             </section>
 
-            <!-- Water Containers (both sensors) -->
-            <section class="space-y-3">
-                <h2 class="text-base sm:text-lg font-bold text-forest-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-forest-400"></span>Water Containers</h2>
+            
+            <!-- Water containers -->
+                <section class="space-y-3">
+                <h2 class="text-base sm:text-lg font-bold text-lf-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lf-400"></span>Water Containers</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- 2. WATER LEVEL MONITORING CARD -->
+                
+                <!-- Pump tank (Sensor 1) -->
                 <div id="water-card" class="ag-panel rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-forest-300">
-                                <svg class="w-4 h-4 text-forest-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <div class="flex items-center gap-2 text-lf-300">
+                                <svg class="w-4 h-4 text-lf-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                                 </svg>
                                 <span class="text-xs font-mono uppercase tracking-wider font-semibold">Pump Tank (Sensor 1)</span>
                             </div>
-                            <span id="water-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-800 text-forest-200 border border-forest-500">
+                            <span id="water-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-800 text-lf-200 border border-lf-500">
                                 NOMINAL
                             </span>
                         </div>
 
                         <div class="mt-4 flex items-center gap-5">
-                            <!-- Visual Monochromatic Tank Container -->
-                            <div class="relative w-24 h-36 rounded-xl bg-forest-950 border-2 border-forest-600 overflow-hidden shrink-0 shadow-inner">
+                            
+                            <div class="relative w-24 h-36 rounded-xl bg-lf-950 border-2 border-lf-600 overflow-hidden shrink-0 shadow-inner">
                                 <div class="absolute inset-y-2 right-1.5 z-20 flex flex-col justify-between pointer-events-none">
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
-                                    <span class="w-1.5 h-[1px] bg-forest-300/40"></span>
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
-                                    <span class="w-1.5 h-[1px] bg-forest-300/40"></span>
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
+                                    <span class="w-1.5 h-[1px] bg-lf-300/40"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
+                                    <span class="w-1.5 h-[1px] bg-lf-300/40"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
                                 </div>
 
-                                <div id="tank-water-fill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest-600 to-forest-400 transition-all duration-500 ease-out" style="height: 74%;">
-                                    <svg class="absolute -top-2.5 left-0 w-[200%] h-3 text-forest-400 water-wave-front" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                <div id="tank-water-fill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest-500 to-forest-300 transition-all duration-500 ease-out" style="height: 74%;">
+                                    <svg class="absolute -top-2.5 left-0 w-[200%] h-3 text-forest-300 water-wave-front" viewBox="0 0 200 12" preserveAspectRatio="none">
                                         <path d="M0 6 Q 25 0, 50 6 T 100 6 T 150 6 T 200 6 L 200 12 L 0 12 Z" fill="currentColor" />
                                     </svg>
-                                    <svg class="absolute -top-3 left-0 w-[200%] h-3.5 text-forest-300/40 water-wave-back" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                    <svg class="absolute -top-3 left-0 w-[200%] h-3.5 text-forest-200/70 water-wave-back" viewBox="0 0 200 12" preserveAspectRatio="none">
                                         <path d="M0 6 Q 25 12, 50 6 T 100 6 T 150 6 T 200 6 L 200 12 L 0 12 Z" fill="currentColor" />
                                     </svg>
                                 </div>
 
                                 <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                                    <span id="tank-inner-pct" class="font-mono font-bold text-sm text-forest-100 drop-shadow-[0_1px_2px_rgba(4,13,7,0.95)]">74%</span>
+                                    <span id="tank-inner-pct" class="font-mono font-bold text-sm text-lf-100 drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">74%</span>
                                 </div>
                             </div>
 
-                            <!-- Numeric Water Details -->
+                            
                             <div class="flex-1 space-y-2.5">
                                 <div>
-                                    <div class="text-3xl sm:text-4xl font-mono font-bold text-forest-100">
-                                        <span id="water-liters">592</span><span class="text-base text-forest-400 ml-1">mL</span>
+                                    <div class="text-3xl sm:text-4xl font-mono font-bold text-lf-100">
+                                        <span id="water-liters">592</span><span class="text-base text-lf-400 ml-1">mL</span>
                                     </div>
-                                    <div class="text-xs font-mono text-forest-300/75">CAPACITY: 800 mL MAX</div>
+                                    <div class="text-xs font-mono text-lf-300/75">CAPACITY: 800 mL MAX</div>
                                 </div>
 
-                                <div class="p-2.5 rounded-xl bg-forest-950/90 border border-forest-800 space-y-1 text-xs font-mono">
+                                <div class="p-2.5 rounded-xl bg-lf-950/90 border border-lf-800 space-y-1 text-xs font-mono">
                                     <div class="flex justify-between">
-                                        <span class="text-forest-400">REFILL VALVE:</span>
-                                        <span id="refill-status-text" class="text-forest-300">STANDBY</span>
+                                        <span class="text-lf-400">REFILL VALVE:</span>
+                                        <span id="refill-status-text" class="text-lf-300">STANDBY</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-forest-800 flex items-center justify-between gap-2">
-                        <span id="water-alert-msg" class="text-xs font-mono text-forest-300/80 truncate">Pump intake pressure optimal</span>
-                        <button id="buzzer-btn" onclick="triggerBuzzer()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-forest-800 hover:bg-forest-700 text-forest-200 border border-forest-600 transition shrink-0">🚨 BUZZER</button>
-                        <button onclick="refillTank()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-forest-800 hover:bg-forest-700 text-forest-200 border border-forest-600 transition shrink-0">
+                    <div class="mt-4 pt-3 border-t border-lf-800 flex items-center justify-between gap-2">
+                        <span id="water-alert-msg" class="text-xs font-mono text-lf-300/80 truncate">Pump intake pressure optimal</span>
+                        <button id="buzzer-btn" onclick="triggerBuzzer()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-lf-800 hover:bg-lf-700 text-lf-200 border border-lf-600 transition shrink-0">BUZZER</button>
+                        <button onclick="refillTank()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-lf-800 hover:bg-lf-700 text-lf-200 border border-lf-600 transition shrink-0">
                             + REFILL TANK
                         </button>
                     </div>
                 </div>
 
-                <!-- PLANT CONTAINER CARD (SENSOR 2) -->
+                
+                <!-- Plant container (Sensor 2) -->
                 <div id="plant-card" class="ag-panel rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-forest-300">
-                                <svg class="w-4 h-4 text-forest-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <div class="flex items-center gap-2 text-lf-300">
+                                <svg class="w-4 h-4 text-lf-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                                 </svg>
                                 <span class="text-xs font-mono uppercase tracking-wider font-semibold">Plant Container (Sensor 2)</span>
                             </div>
-                            <span id="plant-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-800 text-forest-200 border border-forest-500">
+                            <span id="plant-status-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-800 text-lf-200 border border-lf-500">
                                 WATERED
                             </span>
                         </div>
 
                         <div class="mt-4 flex items-center gap-5">
-                            <!-- Visual Monochromatic Tank Container -->
-                            <div class="relative w-24 h-36 rounded-xl bg-forest-950 border-2 border-forest-600 overflow-hidden shrink-0 shadow-inner">
+                            
+                            <div class="relative w-24 h-36 rounded-xl bg-lf-950 border-2 border-lf-600 overflow-hidden shrink-0 shadow-inner">
                                 <div class="absolute inset-y-2 right-1.5 z-20 flex flex-col justify-between pointer-events-none">
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
-                                    <span class="w-1.5 h-[1px] bg-forest-300/40"></span>
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
-                                    <span class="w-1.5 h-[1px] bg-forest-300/40"></span>
-                                    <span class="w-2.5 h-[1px] bg-forest-300/60"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
+                                    <span class="w-1.5 h-[1px] bg-lf-300/40"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
+                                    <span class="w-1.5 h-[1px] bg-lf-300/40"></span>
+                                    <span class="w-2.5 h-[1px] bg-lf-300/60"></span>
                                 </div>
 
-                                <div id="plant-water-fill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest-600 to-forest-400 transition-all duration-500 ease-out" style="height: 35%;">
-                                    <svg class="absolute -top-2.5 left-0 w-[200%] h-3 text-forest-400 water-wave-front" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                <div id="plant-water-fill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest-500 to-forest-300 transition-all duration-500 ease-out" style="height: 35%;">
+                                    <svg class="absolute -top-2.5 left-0 w-[200%] h-3 text-forest-300 water-wave-front" viewBox="0 0 200 12" preserveAspectRatio="none">
                                         <path d="M0 6 Q 25 0, 50 6 T 100 6 T 150 6 T 200 6 L 200 12 L 0 12 Z" fill="currentColor" />
                                     </svg>
-                                    <svg class="absolute -top-3 left-0 w-[200%] h-3.5 text-forest-300/40 water-wave-back" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                    <svg class="absolute -top-3 left-0 w-[200%] h-3.5 text-forest-200/70 water-wave-back" viewBox="0 0 200 12" preserveAspectRatio="none">
                                         <path d="M0 6 Q 25 12, 50 6 T 100 6 T 150 6 T 200 6 L 200 12 L 0 12 Z" fill="currentColor" />
                                     </svg>
                                 </div>
 
                                 <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                                    <span id="plant-inner-pct" class="font-mono font-bold text-sm text-forest-100 drop-shadow-[0_1px_2px_rgba(4,13,7,0.95)]">35%</span>
+                                    <span id="plant-inner-pct" class="font-mono font-bold text-sm text-lf-100 drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">35%</span>
                                 </div>
                             </div>
 
-                            <!-- Numeric Water Details -->
+                            
                             <div class="flex-1 space-y-2.5">
                                 <div>
-                                    <div class="text-3xl sm:text-4xl font-mono font-bold text-forest-100">
-                                        <span id="plant-ml">70</span><span class="text-base text-forest-400 ml-1">mL</span>
+                                    <div class="text-3xl sm:text-4xl font-mono font-bold text-lf-100">
+                                        <span id="plant-ml">70</span><span class="text-base text-lf-400 ml-1">mL</span>
                                     </div>
-                                    <div class="text-xs font-mono text-forest-300/75">CAPACITY: 200 mL MAX</div>
+                                    <div class="text-xs font-mono text-lf-300/75">CAPACITY: 200 mL MAX</div>
                                 </div>
 
-                                <div class="p-2.5 rounded-xl bg-forest-950/90 border border-forest-800 space-y-1 text-xs font-mono">
+                                <div class="p-2.5 rounded-xl bg-lf-950/90 border border-lf-800 space-y-1 text-xs font-mono">
                                     <div class="flex justify-between">
-                                        <span class="text-forest-400">PUMP:</span>
-                                        <span id="plant-pump-text" class="text-forest-300">OFF</span>
+                                        <span class="text-lf-400">PUMP STATUS:</span>
+                                        <span id="plant-pump-text" class="text-lf-300">OFF</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-forest-800 flex items-center justify-between gap-2">
-                        <span id="plant-alert-msg" class="text-xs font-mono text-forest-300/80 truncate">The plant drinks from this container</span>
-                        <button id="plant-fill-btn" onclick="setPump('AUTO')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-forest-400 hover:bg-forest-300 text-forest-950 transition shrink-0">FILL TO MAX</button>
+                    <div class="mt-4 pt-3 border-t border-lf-800 flex items-center justify-between gap-2">
+                        <span id="plant-alert-msg" class="text-xs font-mono text-lf-300/80 truncate">Water Base</span>
+                        <button id="plant-fill-btn" onclick="togglePump()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-lf-800 hover:bg-lf-700 text-lf-200 border border-lf-600 transition shrink-0">PUMP: OFF</button>
                     </div>
                 </div>
                 </div>
             </section>
 
-            <!-- Pump Control -->
-            <section class="ag-panel rounded-2xl p-5 space-y-5">
+            
+            <!-- Pump control -->
+                <section class="ag-panel rounded-2xl p-5 space-y-5">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-forest-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-forest-400"></span>Pump Control</h2>
-                    <p class="text-xs text-forest-300/75 mt-0.5">One pump moves water from the tank (Sensor 1) into the plant container (Sensor 2).</p>
+                    <h2 class="text-base sm:text-lg font-bold text-lf-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lf-400"></span>Pump Control</h2>
                 </div>
-                <div class="bg-forest-950/90 border border-forest-800 rounded-xl p-3.5">
-                    <div class="flex items-center justify-between text-[11px] font-mono text-forest-400 mb-2">
+                <div class="bg-lf-950/90 border border-lf-800 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-lf-400 mb-2">
                         <span>WATER PATH</span>
-                        <span id="flow-rate-display" class="text-forest-200 font-semibold">FLOW: 0 mL/MIN</span>
+                        <span id="flow-rate-display" class="text-lf-200 font-semibold">FLOW: 0 mL/MIN</span>
                     </div>
                     <svg class="w-full h-24" viewBox="0 0 560 90" fill="none">
-                        <rect x="8" y="25" width="100" height="40" rx="8" fill="#0b2214" stroke="#2b7a48" stroke-width="1.5" />
-                        <text x="58" y="43" text-anchor="middle" fill="#adebc3" font-family="JetBrains Mono" font-size="10" font-weight="bold">TANK</text>
-                        <text id="svg-tank-pct" x="58" y="56" text-anchor="middle" fill="#74d196" font-family="JetBrains Mono" font-size="9">74%</text>
-                        <line x1="108" y1="45" x2="205" y2="45" stroke="#164227" stroke-width="4" />
-                        <line id="pipe-a" x1="108" y1="45" x2="205" y2="45" stroke="#74d196" stroke-width="3" opacity="0.15" />
-                        <rect id="svg-pump-box" x="205" y="21" width="110" height="48" rx="10" fill="#0b2214" stroke="#2b7a48" stroke-width="1.5" />
-                        <text x="260" y="42" text-anchor="middle" fill="#dcf7e5" font-family="JetBrains Mono" font-size="10" font-weight="bold">PUMP</text>
-                        <text id="svg-pump-state" x="260" y="56" text-anchor="middle" fill="#45a86a" font-family="JetBrains Mono" font-size="9">OFF</text>
-                        <line x1="315" y1="45" x2="410" y2="45" stroke="#164227" stroke-width="4" />
-                        <line id="pipe-b" x1="315" y1="45" x2="410" y2="45" stroke="#74d196" stroke-width="3" opacity="0.15" />
-                        <rect x="410" y="25" width="142" height="40" rx="8" fill="#0b2214" stroke="#2b7a48" stroke-width="1.5" />
-                        <text x="481" y="43" text-anchor="middle" fill="#adebc3" font-family="JetBrains Mono" font-size="10" font-weight="bold">PLANT CONTAINER</text>
-                        <text id="svg-plant-pct" x="481" y="56" text-anchor="middle" fill="#74d196" font-family="JetBrains Mono" font-size="9">35%</text>
+                        <rect x="8" y="25" width="100" height="40" rx="8" fill="#f6f9f0" stroke="#c5db90" stroke-width="1.5" />
+                        <text x="58" y="43" text-anchor="middle" fill="#384a0e" font-family="JetBrains Mono" font-size="10" font-weight="bold">TANK</text>
+                        <text id="svg-tank-pct" x="58" y="56" text-anchor="middle" fill="#68881d" font-family="JetBrains Mono" font-size="9">74%</text>
+                        <line x1="108" y1="45" x2="205" y2="45" stroke="#e1ecc8" stroke-width="4" />
+                        <line id="pipe-a" x1="108" y1="45" x2="205" y2="45" stroke="#68881d" stroke-width="3" opacity="0.15" />
+                        <rect id="svg-pump-box" x="205" y="21" width="110" height="48" rx="10" fill="#f6f9f0" stroke="#c5db90" stroke-width="1.5" />
+                        <text x="260" y="42" text-anchor="middle" fill="#273409" font-family="JetBrains Mono" font-size="10" font-weight="bold">PUMP</text>
+                        <text id="svg-pump-state" x="260" y="56" text-anchor="middle" fill="#92ba33" font-family="JetBrains Mono" font-size="9">OFF</text>
+                        <line x1="315" y1="45" x2="410" y2="45" stroke="#e1ecc8" stroke-width="4" />
+                        <line id="pipe-b" x1="315" y1="45" x2="410" y2="45" stroke="#68881d" stroke-width="3" opacity="0.15" />
+                        <rect x="410" y="25" width="142" height="40" rx="8" fill="#f6f9f0" stroke="#c5db90" stroke-width="1.5" />
+                        <text x="481" y="43" text-anchor="middle" fill="#384a0e" font-family="JetBrains Mono" font-size="10" font-weight="bold">PLANT CONTAINER</text>
+                        <text id="svg-plant-pct" x="481" y="56" text-anchor="middle" fill="#68881d" font-family="JetBrains Mono" font-size="9">35%</text>
                     </svg>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><button data-pump="DRIP" data-theme="live" onclick="setPump('DRIP')">DRIP</button><button data-pump="FLOW" data-theme="live" onclick="setPump('FLOW')">FLOW</button><button data-pump="AUTO" data-theme="live" onclick="setPump('AUTO')">AUTO (STOP AT MAX)</button><button data-pump="OFF" data-theme="live" onclick="setPump('OFF')">STOP</button></div>
             </section>
 
-            <!-- Bottom Row: Live Telemetry Event Log -->
-            <section class="ag-panel rounded-2xl p-5 flex flex-col">
+            
+            <!-- Event log -->
+                <section class="ag-panel rounded-2xl p-5 flex flex-col">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <h2 class="text-base font-bold text-forest-100">Live Telemetry & Event Log</h2>
-                        <span id="log-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-forest-800 text-forest-300 border border-forest-700">0 EVENTS</span>
+                        <h2 class="text-base font-bold text-lf-100">Event Log</h2>
+                        <span id="log-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-lf-800 text-lf-300 border border-lf-700">0 EVENTS</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <button onclick="switchInterface('SIMULATION')" class="text-xs font-mono font-semibold text-forest-300 hover:text-forest-100 underline underline-offset-4">
-                            OPEN SIMULATION LAB →
-                        </button>
-                        <button onclick="clearEventLog()" class="text-xs font-mono text-forest-400 hover:text-forest-200 transition">
+                        <button onclick="showTab('simulation')" class="text-xs font-mono font-semibold text-lf-300 hover:text-lf-100 underline underline-offset-4">GO TO SIMULATION</button>
+                        <button onclick="clearEventLog()" class="text-xs font-mono text-lf-400 hover:text-lf-200 transition">
                             CLEAR
                         </button>
                     </div>
                 </div>
 
-                <div id="event-log-container" class="ag-scroll max-h-48 overflow-y-auto bg-forest-950/95 rounded-xl border border-forest-800 p-3 space-y-2 font-mono text-xs">
-                    <!-- Log entries injected dynamically -->
+                <div id="event-log-container" class="sim-scroll max-h-48 overflow-y-auto bg-lf-950/95 rounded-xl border border-lf-800 p-3 space-y-2 font-mono text-xs">
+                    
                 </div>
             </section>
 
         </main>
 
-        <!-- ===================================================================
-             INTERFACE 2: SIMULATION LAB VIEW (CRISP WHITE & BOTANICAL GREEN)
-             =================================================================== -->
-        <main id="simulation-lab-view" class="hidden space-y-6">
+        
+        <!-- AgroMono Simulation -->
+        <main id="simulation" class="hidden space-y-6">
             <section class="sim-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-forest-900">Simulation Lab</h2>
+                    <h2 class="text-lg sm:text-xl font-bold text-black">AgroMono Simulation</h2>
                     <p class="text-xs sm:text-sm text-forest-700/80">Set virtual sensor values, run the pump, and watch both water levels respond.</p>
                 </div>
                 <div class="flex items-center bg-emerald-50 p-1 rounded-xl border border-emerald-200">
@@ -582,6 +440,7 @@
             </section>
 
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Virtual sensors -->
                 <div class="lg:col-span-5 sim-panel rounded-2xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
                         <h3 class="text-base font-bold text-forest-900">Virtual sensors</h3>
@@ -609,39 +468,50 @@
                     </div>
                 </div>
 
+                <!-- Pump and water path -->
                 <div class="lg:col-span-7 sim-panel rounded-2xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
                         <h3 class="text-base font-bold text-forest-900">Pump and water path</h3>
                         <div class="flex items-center gap-3">
                             <span id="lab-flow" class="text-xs font-mono font-bold text-forest-700">FLOW: 0 mL/MIN</span>
-                            <button id="lab-buzzer-btn" onclick="triggerBuzzer()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-50 hover:bg-emerald-100 text-forest-800 border border-emerald-300 transition">🚨 BUZZER</button>
+                            <button id="lab-buzzer-btn" onclick="triggerBuzzer()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-50 hover:bg-emerald-100 text-forest-800 border border-emerald-300 transition">BUZZER</button>
                             <button onclick="refillTank()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-50 hover:bg-emerald-100 text-forest-800 border border-emerald-300 transition">+ REFILL TANK</button>
                         </div>
                     </div>
                     <div class="w-full rounded-xl bg-gradient-to-b from-emerald-50/90 to-white border border-emerald-200 p-3">
                         <svg class="w-full h-60" viewBox="0 0 640 230" fill="none">
-                            <text x="75" y="22" text-anchor="middle" fill="#0f2e1b" font-family="JetBrains Mono" font-size="11" font-weight="bold">TANK</text>
-                            <rect x="30" y="35" width="90" height="170" rx="10" fill="#ffffff" stroke="#1f5c36" stroke-width="2.5" />
-                            <rect id="lab-tank-rect" x="33" y="100" width="84" height="102" rx="7" fill="#74d196" opacity="0.85" />
-                            <text id="lab-tank-pct" x="75" y="125" text-anchor="middle" fill="#040d07" font-family="JetBrains Mono" font-size="15" font-weight="bold">74%</text>
-                            <line x1="120" y1="170" x2="250" y2="170" stroke="#cde7d6" stroke-width="5" />
-                            <line id="lab-pipe-a" x1="120" y1="170" x2="250" y2="170" stroke="#1f5c36" stroke-width="3" opacity="0.2" />
-                            <rect id="lab-pump-box" x="250" y="145" width="110" height="50" rx="8" fill="#ffffff" stroke="#1f5c36" stroke-width="2" />
-                            <text x="305" y="166" text-anchor="middle" fill="#0f2e1b" font-family="JetBrains Mono" font-size="10" font-weight="bold">PUMP</text>
-                            <text id="lab-pump-status" x="305" y="182" text-anchor="middle" fill="#2b7a48" font-family="JetBrains Mono" font-size="9" font-weight="bold">OFF</text>
-                            <line x1="360" y1="170" x2="470" y2="170" stroke="#cde7d6" stroke-width="5" />
-                            <line id="lab-pipe-b" x1="360" y1="170" x2="470" y2="170" stroke="#1f5c36" stroke-width="3" opacity="0.2" />
-                            <text x="545" y="68" text-anchor="middle" fill="#0f2e1b" font-family="JetBrains Mono" font-size="11" font-weight="bold">PLANT CONTAINER</text>
-                            <path d="M545 140 C545 118, 523 112, 523 98 C537 98, 545 110, 545 120 C545 110, 553 98, 567 98 C567 112, 545 118, 545 140 Z" fill="#2b7a48" />
-                            <rect x="470" y="140" width="150" height="65" rx="8" fill="#ffffff" stroke="#1f5c36" stroke-width="2.5" />
-                            <rect id="lab-plant-rect" x="473" y="170" width="144" height="32" rx="5" fill="#74d196" opacity="0.85" />
-                            <text id="lab-plant-pct" x="545" y="162" text-anchor="middle" fill="#040d07" font-family="JetBrains Mono" font-size="13" font-weight="bold">35%</text>
+                            <text x="75" y="22" text-anchor="middle" fill="#273409" font-family="JetBrains Mono" font-size="11" font-weight="bold">TANK</text>
+                            <rect x="30" y="35" width="90" height="170" rx="10" fill="#ffffff" stroke="#4e6714" stroke-width="2.5" />
+                            <rect id="lab-tank-rect" x="33" y="100" width="84" height="102" rx="7" fill="#bce263" opacity="0.85" />
+                            <text id="lab-tank-pct" x="75" y="125" text-anchor="middle" fill="#0b0f02" font-family="JetBrains Mono" font-size="15" font-weight="bold">74%</text>
+                            <line x1="120" y1="170" x2="250" y2="170" stroke="#e1ecc8" stroke-width="5" />
+                            <line id="lab-pipe-a" x1="120" y1="170" x2="250" y2="170" stroke="#4e6714" stroke-width="3" opacity="0.2" />
+                            <rect id="lab-pump-box" x="250" y="145" width="110" height="50" rx="8" fill="#ffffff" stroke="#4e6714" stroke-width="2" />
+                            <text x="305" y="166" text-anchor="middle" fill="#273409" font-family="JetBrains Mono" font-size="10" font-weight="bold">PUMP</text>
+                            <text id="lab-pump-status" x="305" y="182" text-anchor="middle" fill="#68881d" font-family="JetBrains Mono" font-size="9" font-weight="bold">OFF</text>
+                            <line x1="360" y1="170" x2="470" y2="170" stroke="#e1ecc8" stroke-width="5" />
+                            <line id="lab-pipe-b" x1="360" y1="170" x2="470" y2="170" stroke="#4e6714" stroke-width="3" opacity="0.2" />
+                            <text x="545" y="68" text-anchor="middle" fill="#273409" font-family="JetBrains Mono" font-size="11" font-weight="bold">PLANT CONTAINER</text>
+                            <path d="M545 140 C545 118, 523 112, 523 98 C537 98, 545 110, 545 120 C545 110, 553 98, 567 98 C567 112, 545 118, 545 140 Z" fill="#68881d" />
+                            <rect x="470" y="140" width="150" height="65" rx="8" fill="#ffffff" stroke="#4e6714" stroke-width="2.5" />
+                            <rect id="lab-plant-rect" x="473" y="170" width="144" height="32" rx="5" fill="#bce263" opacity="0.85" />
+                            <text id="lab-plant-pct" x="545" y="162" text-anchor="middle" fill="#0b0f02" font-family="JetBrains Mono" font-size="13" font-weight="bold">35%</text>
                         </svg>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><button data-pump="DRIP" data-theme="lab" onclick="setPump('DRIP')">DRIP</button><button data-pump="FLOW" data-theme="lab" onclick="setPump('FLOW')">FLOW</button><button data-pump="AUTO" data-theme="lab" onclick="setPump('AUTO')">AUTO (STOP AT MAX)</button><button data-pump="OFF" data-theme="lab" onclick="setPump('OFF')">STOP</button></div>
+                    <!-- Effect of sensor settings -->
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-mono font-bold text-forest-800">EFFECT OF SENSOR SETTINGS</span>
+                            <span id="fx-overall" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-forest-600 text-white">OPTIMUM</span>
+                        </div>
+                        <p id="fx-overall-text" class="text-xs text-forest-800"></p>
+                        <div id="fx-rows" class="space-y-1.5 pt-2 border-t border-emerald-200"></div>
+                    </div>
                 </div>
             </section>
 
+            <!-- Simulation log -->
             <section class="sim-panel rounded-2xl p-5 flex flex-col">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
@@ -654,13 +524,79 @@
             </section>
         </main>
 
+        <!-- Explanation of each part -->
+        <section id="explanation" class="hidden sim-panel rounded-2xl p-5">
+            <h2 class="text-xl font-bold text-forest-900">Explanation</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">Temperature</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">UV</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">Pump Tank (Sensor 1)</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">Plant Container (Sensor 2)</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">Pump Control</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+                <div class="part-card relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-forest-600 cursor-pointer transition" role="button" tabindex="0" onclick="togglePopup(this)" onkeydown="if (event.key === 'Enter') togglePopup(this)">
+                    <h3 class="text-sm font-bold text-forest-900">Simulation</h3>
+                    <p class="text-xs text-forest-700/80 mt-1">Hover or click for details.</p>
+                    <!-- Popup -->
+                    <div class="popup absolute left-0 right-0 top-full mt-2 z-20 p-4 rounded-xl bg-white border border-emerald-300 shadow-xl cursor-default" onclick="event.stopPropagation()">
+                        <div class="h-36 rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50 flex items-center justify-center text-xs font-mono text-forest-600">Picture: to be added</div>
+                        <h4 class="text-sm font-bold text-forest-900 mt-3">Function</h4>
+                        <p class="text-xs text-forest-700/80 mt-1">Description: to be added.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <script>
-        // AGROMONO: one pump, tank sensor (1) and plant container sensor (2). Manual control only.
 
+        // App data
         const state = {
-            activeInterface: 'LIVE',
             simSpeed: 1,
             temperature: 24.6, tempMin: 19.2, tempMax: 26.4,
             tempHistory: [21.8, 22.1, 22.4, 22.9, 23.2, 23.5, 23.8, 24.0, 24.1, 23.9, 24.2, 24.5, 24.4, 24.7, 24.9, 24.8, 24.6, 24.5, 24.7, 24.6],
@@ -676,12 +612,16 @@
         let eventLogs = [];
         let telemetryInterval = null;
 
+        // Start
         window.addEventListener('DOMContentLoaded', () => {
             logEvent('SYSTEM', 'AgroMono initialized. Tank sensor and plant container sensor online.');
             renderAll();
             startTelemetryLoop();
+            showTab('introduction');
+            stampTime();
         });
 
+        // Click sound and vibration
         let clickCtx = null;
         function clickFeedback() {
             try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* not supported */ }
@@ -690,33 +630,90 @@
                 if (!C) return;
                 clickCtx = clickCtx || new C();
                 if (clickCtx.state === 'suspended') clickCtx.resume();
-                const t = clickCtx.currentTime, len = Math.floor(clickCtx.sampleRate * 0.025);
-                const buf = clickCtx.createBuffer(1, len, clickCtx.sampleRate), d = buf.getChannelData(0);
-                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
-                const src = clickCtx.createBufferSource(), f = clickCtx.createBiquadFilter(), g = clickCtx.createGain();
-                src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.8; g.gain.value = 0.9;
-                src.connect(f); f.connect(g); g.connect(clickCtx.destination);
-                src.start(t);
+                const ctx = clickCtx;
+                const tick = (when, vol, pitch) => {
+                    const len = Math.floor(ctx.sampleRate * 0.012);
+                    const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+                    const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+                    src.buffer = buf; hp.type = 'highpass'; hp.frequency.value = pitch; g.gain.value = vol;
+                    src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+                    src.start(when);
+                    const o = ctx.createOscillator(), og = ctx.createGain();
+                    o.type = 'sine'; o.frequency.setValueAtTime(220, when); o.frequency.exponentialRampToValueAtTime(90, when + 0.02);
+                    og.gain.setValueAtTime(vol * 0.35, when); og.gain.exponentialRampToValueAtTime(0.0001, when + 0.03);
+                    o.connect(og); og.connect(ctx.destination);
+                    o.start(when); o.stop(when + 0.035);
+                };
+                const t = ctx.currentTime;
+                tick(t, 1.0, 3000);
+                tick(t + 0.075, 0.6, 2200);
             } catch (e) { /* sound not available */ }
         }
         document.addEventListener('click', e => {
-            const btn = e.target.closest('button');
+            const btn = e.target.closest('button, a, [role="button"]');
             if (btn && !btn.matches('#buzzer-btn, #lab-buzzer-btn')) clickFeedback();
         });
 
+        // Tabs
+        const TABS = ['introduction', 'live', 'simulation', 'explanation'];
+        function showTab(name) {
+            TABS.forEach(t => {
+                document.getElementById(t).classList.toggle('hidden', t !== name);
+                document.querySelector(`[data-tab="${t}"]`).className = 'px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap border ' + (t === name
+                    ? 'font-semibold border-emerald-300 border-b-white bg-white text-forest-900 -mb-px'
+                    : 'font-medium border-transparent text-forest-700 hover:bg-emerald-100');
+            });
+        }
+
+        // Timer
         function tickMs() {
-            return state.activeInterface === 'SIMULATION' ? Math.max(250, 2000 / state.simSpeed) : 2000;
+            return Math.max(250, 2000 / state.simSpeed);
         }
 
         function setSimSpeed(speed) {
             state.simSpeed = speed;
-            if (state.activeInterface === 'SIMULATION') {
-                document.getElementById('system-health-text').textContent = `SIMULATION LAB (${speed}x)`;
-            }
             startTelemetryLoop();
             renderAll();
         }
 
+        // Explanation popups
+        function togglePopup(card) {
+            const wasOpen = card.classList.contains('open');
+            document.querySelectorAll('.part-card.open').forEach(c => c.classList.remove('open'));
+            if (!wasOpen) card.classList.add('open');
+        }
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.part-card')) document.querySelectorAll('.part-card.open').forEach(c => c.classList.remove('open'));
+        });
+
+        // Refresh sensor signals
+        function stampTime() {
+            document.getElementById('last-refresh').textContent = 'Updated: ' + new Date().toTimeString().split(' ')[0];
+        }
+        function refreshSignals() {
+            const btn = document.getElementById('refresh-btn');
+            btn.textContent = 'REFRESHING...';
+            btn.disabled = true;
+            setTimeout(() => {
+                const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+                state.temperature = clamp(+(state.temperature + (Math.random() - 0.5)).toFixed(1), 10, 42);
+                state.tempMin = Math.min(state.tempMin, state.temperature);
+                state.tempMax = Math.max(state.tempMax, state.temperature);
+                state.tempHistory.push(state.temperature);
+                if (state.tempHistory.length > 20) state.tempHistory.shift();
+                state.uvIndex = clamp(+(state.uvIndex + (Math.random() - 0.5) * 0.8).toFixed(1), 0.5, 11.5);
+                syncUVStateFromIndex(state.uvIndex, false);
+                btn.textContent = 'REFRESH SIGNALS';
+                btn.disabled = false;
+                stampTime();
+                logEvent('SENSOR', 'Signals refreshed: temperature, UV, tank and plant container.');
+                showToast('Signals refreshed', 'All sensor readings were read again.');
+                renderAll();
+            }, 600);
+        }
+
+        // Pump control
         function setPump(mode) {
             if (state.pumpMode === mode) return;
             state.pumpMode = mode;
@@ -726,6 +723,7 @@
             renderAll();
         }
 
+        // Sensor update on every tick
         function runLiveTelemetryTick() {
             const ms = tickMs();
             state.flow = 0;
@@ -751,24 +749,23 @@
                     if (block === 'FULL') logEvent('ALERT', 'Plant container is full. No more water is moving.');
                 }
             }
-            // The plant drinks slowly from its container
             state.plantLevel = Math.max(0, +(state.plantLevel - 0.15).toFixed(2));
 
-            if (state.activeInterface === 'LIVE') {
-                state.temperature = Math.min(42.0, Math.max(10.0, +(state.temperature + (Math.random() - 0.48) * 0.3).toFixed(1)));
-                state.uvIndex = Math.min(11.5, Math.max(0.5, +(state.uvIndex + (Math.random() - 0.5) * 0.22).toFixed(1)));
-                syncUVStateFromIndex(state.uvIndex, false);
-            }
+            state.temperature = Math.min(42.0, Math.max(10.0, +(state.temperature + (Math.random() - 0.48) * 0.3).toFixed(1)));
+            state.uvIndex = Math.min(11.5, Math.max(0.5, +(state.uvIndex + (Math.random() - 0.5) * 0.22).toFixed(1)));
+            syncUVStateFromIndex(state.uvIndex, false);
             if (state.temperature < state.tempMin) state.tempMin = state.temperature;
             if (state.temperature > state.tempMax) state.tempMax = state.temperature;
             state.tempHistory.push(state.temperature);
             if (state.tempHistory.length > 20) state.tempHistory.shift();
+            stampTime();
             renderAll();
         }
 
+        // Buzzer
         function triggerBuzzer() {
             logEvent('ALERT', 'Buzzer alert sent from the pump tank (Sensor 1).');
-            showToast('🚨 Buzzer alert', 'The buzzer is sounding for the pump tank.');
+            showToast('Buzzer alert', 'The buzzer is sounding for the pump tank.');
             ['buzzer-btn', 'lab-buzzer-btn'].forEach(id => {
                 const b = document.getElementById(id);
                 b.classList.add('animate-pulse');
@@ -788,6 +785,10 @@
             } catch (e) { /* sound not available */ }
         }
 
+        function togglePump() {
+            setPump(state.pumpMode === 'OFF' ? 'AUTO' : 'OFF');
+        }
+
         function setSimulatedUV(level) {
             state.uvLevel = level;
             state.uvIndex = { LOW: 1.8, OPTIMAL: 5.4, HIGH: 8.9 }[level];
@@ -795,6 +796,7 @@
             renderAll();
         }
 
+        // Simulation inputs
         function manualSimTemp(v) {
             state.temperature = parseFloat(v);
             state.tempMin = Math.min(state.tempMin, state.temperature);
@@ -805,6 +807,7 @@
         function manualSimWater(v) { state.waterLevel = parseInt(v, 10); renderAll(); }
         function manualSimPlant(v) { state.plantLevel = parseInt(v, 10); renderAll(); }
 
+        // Tank refill and reset
         function refillTank() {
             state.waterLevel = 100;
             state.block = '';
@@ -821,25 +824,17 @@
             renderAll();
         }
 
+        // Update the screen
         function renderAll() {
-            renderHeaderSwitches();
             renderLiveMonitorCards();
             renderPumpUI();
             renderSimulationLab();
-        }
-
-        function renderHeaderSwitches() {
-            const isSim = state.activeInterface === 'SIMULATION';
-            const base = 'px-3.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-1.5 ';
-            const onC = isSim ? 'bg-forest-600 text-white shadow' : 'bg-forest-400 text-forest-950 shadow';
-            const offC = isSim ? 'text-forest-700 hover:bg-emerald-100' : 'text-forest-300/75 hover:text-forest-100';
-            document.getElementById('tab-live-btn').className = base + (isSim ? offC : onC);
-            document.getElementById('tab-sim-btn').className = base + (isSim ? onC : offC);
+            renderEffects();
         }
 
         function pumpBtnClass(theme, active) {
             const b = 'py-3 px-3 rounded-xl text-xs font-mono font-bold border transition ';
-            if (theme === 'live') return b + (active ? 'border-forest-300 bg-forest-400 text-forest-950 shadow-[0_0_15px_rgba(69,168,106,0.3)]' : 'border-forest-600 bg-forest-900 hover:bg-forest-800 text-forest-200');
+            if (theme === 'live') return b + (active ? 'border-lf-300 bg-lf-400 text-lf-950 shadow-[0_0_15px_rgba(146,186,51,0.3)]' : 'border-lf-600 bg-lf-900 hover:bg-lf-800 text-lf-200');
             return b + (active ? 'border-forest-600 bg-forest-600 text-white shadow' : 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-forest-800');
         }
 
@@ -849,12 +844,16 @@
                 btn.className = pumpBtnClass(btn.dataset.theme, btn.dataset.pump === state.pumpMode);
             });
             const fb = document.getElementById('plant-fill-btn');
-            fb.textContent = state.pumpMode === 'AUTO' ? 'FILLING...' : 'FILL TO MAX';
+            const pumpOn = state.pumpMode !== 'OFF';
+            fb.textContent = pumpOn ? 'PUMP: ON' : 'PUMP: OFF';
+            fb.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition shrink-0 ' + (pumpOn
+                ? 'bg-lf-400 text-lf-950 border border-lf-300 shadow-[0_0_15px_rgba(146,186,51,0.3)]'
+                : 'bg-lf-800 hover:bg-lf-700 text-lf-200 border border-lf-600');
             const flowTxt = `FLOW: ${Math.round(state.flow)} mL/MIN`;
             document.getElementById('flow-rate-display').textContent = flowTxt;
             document.getElementById('lab-flow').textContent = flowTxt;
             document.getElementById('svg-pump-state').textContent = on ? PUMP_LABEL[state.pumpMode] : 'OFF';
-            document.getElementById('svg-pump-box').setAttribute('stroke', on ? '#74d196' : '#2b7a48');
+            document.getElementById('svg-pump-box').setAttribute('stroke', on ? '#4e6714' : '#c5db90');
             document.getElementById('svg-tank-pct').textContent = `${Math.round(state.waterLevel)}%`;
             document.getElementById('svg-plant-pct').textContent = `${Math.round(state.plantLevel)}%`;
             ['pipe-a', 'pipe-b', 'lab-pipe-a', 'lab-pipe-b'].forEach(id => {
@@ -865,6 +864,70 @@
             });
         }
 
+        // Good / bad rating of the virtual sensor settings
+        const RATING_CLASS = {
+            OPTIMUM: 'bg-forest-600 text-white',
+            GOOD: 'bg-emerald-200 text-forest-800',
+            BAD: 'bg-red-100 text-red-800 border border-red-300'
+        };
+        const WATER_FILL = '#bce263';
+        function rateSensors() {
+            const t = state.temperature, tank = state.waterLevel, plant = state.plantLevel;
+            const row = (name, rating, text) => ({ name, rating, text });
+            // Temperature
+            let temp;
+            if (t >= 20 && t <= 26) temp = row('Temperature', 'OPTIMUM', 'Normal water use by the plant.');
+            else if (t < 15) temp = row('Temperature', 'BAD', 'Too cold: roots slow down, avoid extra water.');
+            else if (t < 20) temp = row('Temperature', 'GOOD', 'Cool: the plant uses less water.');
+            else if (t <= 30) temp = row('Temperature', 'GOOD', 'Warm: the plant uses more water.');
+            else temp = row('Temperature', 'BAD', 'Too hot: water dries fast, the plant may wilt.');
+            // UV
+            let uv;
+            if (state.uvLevel === 'OPTIMAL') uv = row('UV', 'OPTIMUM', 'Balanced light, normal water demand.');
+            else if (state.uvLevel === 'LOW') uv = row('UV', 'GOOD', 'Low light: the plant needs less water.');
+            else uv = row('UV', 'BAD', 'High UV: leaves lose water faster.');
+            // Tank (Sensor 1)
+            let tk;
+            if (tank <= 0) tk = row('Tank (Sensor 1)', 'BAD', 'Tank empty: no water can reach the plant.');
+            else if (tank < 20) tk = row('Tank (Sensor 1)', 'BAD', 'Almost empty: the pump may run dry.');
+            else if (tank < 50) tk = row('Tank (Sensor 1)', 'GOOD', 'Enough for now, refill soon.');
+            else tk = row('Tank (Sensor 1)', 'OPTIMUM', 'Enough water for many pump cycles.');
+            // Plant container (Sensor 2)
+            let pl;
+            if (plant < 25) pl = row('Plant (Sensor 2)', 'BAD', 'Too low: the plant is thirsty.');
+            else if (plant < 50) pl = row('Plant (Sensor 2)', 'GOOD', 'A bit low: run the pump to add water.');
+            else if (plant < 95) pl = row('Plant (Sensor 2)', 'OPTIMUM', 'The plant has enough water.');
+            else pl = row('Plant (Sensor 2)', 'GOOD', 'Full: the pump cannot add more.');
+            const rows = [temp, uv, tk, pl];
+            const overall = rows.some(r => r.rating === 'BAD') ? 'BAD' : (rows.every(r => r.rating === 'OPTIMUM') ? 'OPTIMUM' : 'GOOD');
+            let text;
+            if (tank <= 0) text = 'No water in the tank, so the pump cannot move water to the plant.';
+            else if (tank < 20) text = 'Low tank: the pump may run dry. Refill the tank.';
+            else if (plant < 25) text = 'Plant container is low: use Drip or Flow to add water.';
+            else if (t > 30 || state.uvLevel === 'HIGH') text = 'High water demand: the plant dries faster. Flow is the better pump mode.';
+            else if (overall === 'OPTIMUM') text = 'Good conditions: no pump action needed.';
+            else text = 'Conditions are fine. Keep watching the sensors.';
+            return { rows, overall, text };
+        }
+
+        function renderEffects() {
+            const r = rateSensors();
+            const overall = document.getElementById('fx-overall');
+            overall.textContent = r.overall;
+            overall.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold ' + RATING_CLASS[r.overall];
+            document.getElementById('fx-overall-text').textContent = r.text;
+            document.getElementById('fx-rows').innerHTML = r.rows.map(x => `
+                <div class="flex items-start gap-2 text-xs text-forest-800">
+                    <span class="w-28 shrink-0 font-bold">${x.name}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${RATING_CLASS[x.rating]}">${x.rating}</span>
+                    <span>${x.text}</span>
+                </div>`).join('');
+            // Tank and plant water turn red when the reading is bad
+            document.getElementById('lab-tank-rect').setAttribute('fill', r.rows[2].rating === 'BAD' ? '#d9776b' : WATER_FILL);
+            document.getElementById('lab-plant-rect').setAttribute('fill', r.rows[3].rating === 'BAD' ? '#d9776b' : WATER_FILL);
+        }
+
+        // Simulation section display
         function renderSimulationLab() {
             const pct = Math.round(state.waterLevel), ppct = Math.round(state.plantLevel);
             const tankML = Math.round(state.waterLevel / 100 * state.tankCapacityML);
@@ -895,13 +958,12 @@
             set('lab-plant-pct', `${ppct}%`);
             const on = state.pumpMode !== 'OFF';
             set('lab-pump-status', on ? PUMP_LABEL[state.pumpMode] : 'OFF');
-            document.getElementById('lab-pump-box').setAttribute('fill', on ? '#dcf7e5' : '#ffffff');
+            document.getElementById('lab-pump-box').setAttribute('fill', on ? '#f1fcd7' : '#ffffff');
         }
 
 function startTelemetryLoop() {
             if (telemetryInterval) clearInterval(telemetryInterval);
-            const intervalMs = state.activeInterface === 'SIMULATION' ? Math.max(250, 2000 / state.simSpeed) : 2000;
-            telemetryInterval = setInterval(runLiveTelemetryTick, intervalMs);
+            telemetryInterval = setInterval(runLiveTelemetryTick, tickMs());
         }
 
 function syncUVStateFromIndex(uvVal, announce = true) {
@@ -919,7 +981,8 @@ function syncUVStateFromIndex(uvVal, announce = true) {
             }
         }
 
-function logEvent(category, message) {
+        // Event log and pop-up
+        function logEvent(category, message) {
             const now = new Date();
             const timestamp = now.toTimeString().split(' ')[0];
             eventLogs.unshift({ timestamp, category, message });
@@ -929,40 +992,21 @@ function logEvent(category, message) {
         }
 
 function renderEventLogs() {
-            const liveContainer = document.getElementById('event-log-container');
-            const simContainer = document.getElementById('sim-event-log-container');
-            document.getElementById('log-count-badge').textContent = `${eventLogs.length} EVENTS`;
-            document.getElementById('sim-log-count').textContent = `${eventLogs.length} EVENTS`;
-
-            if (eventLogs.length === 0) {
-                liveContainer.innerHTML = `<div class="text-forest-400/60 italic py-4 text-center">No events recorded in buffer.</div>`;
-                simContainer.innerHTML = `<div class="text-forest-600/70 italic py-4 text-center">No events recorded in buffer.</div>`;
-                return;
-            }
-
-            liveContainer.innerHTML = eventLogs.map(entry => {
+            const count = `${eventLogs.length} EVENTS`;
+            document.getElementById('log-count-badge').textContent = count;
+            document.getElementById('sim-log-count').textContent = count;
+            const rows = eventLogs.map(entry => {
                 const isAlert = entry.category === 'ALERT';
-                const tagClass = isAlert ? 'bg-forest-300 text-forest-950 font-bold' : 'bg-forest-800 text-forest-300 border border-forest-700';
-                return `
-                    <div class="flex items-start gap-2.5 py-1 border-b border-forest-900/80 last:border-none">
-                        <span class="text-forest-400/75 shrink-0">[${entry.timestamp}]</span>
-                        <span class="px-1.5 py-0.2 rounded text-[10px] shrink-0 ${tagClass}">${entry.category}</span>
-                        <span class="${isAlert ? 'text-forest-100 font-semibold' : 'text-forest-200/90'}">${entry.message}</span>
-                    </div>
-                `;
+                const tag = isAlert ? 'bg-forest-800 text-white font-bold' : 'bg-emerald-100 text-forest-800 border border-emerald-300';
+                return `<div class="flex items-start gap-2.5 py-1 border-b border-emerald-200/70 last:border-none">
+                    <span class="text-forest-600 shrink-0">[${entry.timestamp}]</span>
+                    <span class="px-1.5 rounded text-[10px] shrink-0 ${tag}">${entry.category}</span>
+                    <span class="${isAlert ? 'text-forest-950 font-bold' : 'text-forest-800'}">${entry.message}</span>
+                </div>`;
             }).join('');
-
-            simContainer.innerHTML = eventLogs.map(entry => {
-                const isAlert = entry.category === 'ALERT';
-                const tagClass = isAlert ? 'bg-forest-800 text-white font-bold' : 'bg-emerald-100 text-forest-800 border border-emerald-300';
-                return `
-                    <div class="flex items-start gap-2.5 py-1 border-b border-emerald-200/70 last:border-none">
-                        <span class="text-forest-600 shrink-0">[${entry.timestamp}]</span>
-                        <span class="px-1.5 py-0.2 rounded text-[10px] shrink-0 ${tagClass}">${entry.category}</span>
-                        <span class="${isAlert ? 'text-forest-950 font-bold' : 'text-forest-800'}">${entry.message}</span>
-                    </div>
-                `;
-            }).join('');
+            const html = rows || '<div class="text-forest-600/70 italic py-4 text-center">No events yet.</div>';
+            document.getElementById('event-log-container').innerHTML = html;
+            document.getElementById('sim-event-log-container').innerHTML = html;
         }
 
 function clearEventLog() {
@@ -971,88 +1015,23 @@ function clearEventLog() {
         }
 
 function showToast(title, body) {
-            const container = document.getElementById('toast-container');
-            const isSim = state.activeInterface === 'SIMULATION';
             const toast = document.createElement('div');
-            toast.className = isSim
-                ? 'pointer-events-auto p-3.5 rounded-xl bg-white border-2 border-forest-600 shadow-xl text-forest-900 transition-all duration-300'
-                : 'pointer-events-auto p-3.5 rounded-xl bg-forest-900 border border-forest-400 shadow-2xl text-forest-100 transition-all duration-300';
-
+            toast.className = 'pointer-events-auto p-3.5 rounded-xl bg-white border-2 border-forest-600 shadow-xl text-forest-900 transition-all duration-300';
             toast.innerHTML = `
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono font-bold ${isSim ? 'text-forest-700' : 'text-forest-300'} uppercase tracking-wider">${title}</span>
-                    <button onclick="this.parentElement.parentElement.remove()" class="${isSim ? 'text-forest-600 hover:text-forest-900' : 'text-forest-400 hover:text-forest-100'} text-xs font-mono">✕</button>
+                    <span class="text-xs font-mono font-bold text-forest-700 uppercase tracking-wider">${title}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-forest-600 hover:text-forest-900 text-xs font-mono">x</button>
                 </div>
-                <p class="text-xs ${isSim ? 'text-forest-800' : 'text-forest-200/90'} mt-1">${body}</p>
-            `;
-            container.appendChild(toast);
-
+                <p class="text-xs text-forest-800 mt-1">${body}</p>`;
+            document.getElementById('toast-container').appendChild(toast);
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
             }, 4000);
         }
 
-function switchInterface(target) {
-            if (state.activeInterface === target) return;
-            state.activeInterface = target;
-
-            const body = document.getElementById('app-body');
-            const liveView = document.getElementById('live-monitor-view');
-            const simView = document.getElementById('simulation-lab-view');
-            const header = document.getElementById('main-header');
-            const headerEmblem = document.getElementById('header-emblem');
-            const headerEmblemIcon = document.getElementById('header-emblem-icon');
-            const headerTitle = document.getElementById('header-title');
-            const healthPill = document.getElementById('system-health-pill');
-            const healthDot = document.getElementById('system-health-dot');
-            const healthText = document.getElementById('system-health-text');
-            const switcherBox = document.getElementById('interface-switcher-box');
-
-            if (target === 'SIMULATION') {
-                // Apply Crisp White & Botanical Green Theme
-                body.classList.add('theme-sim');
-                liveView.classList.add('hidden');
-                simView.classList.remove('hidden');
-
-                header.className = 'sim-panel rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-all duration-300';
-                headerEmblem.className = 'w-11 h-11 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 transition-colors';
-                headerEmblemIcon.className = 'w-6 h-6 text-forest-700';
-                headerTitle.className = 'text-lg sm:text-xl font-bold tracking-tight text-forest-900';
-
-                healthPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-forest-800 border border-emerald-300';
-                healthDot.className = 'w-1.5 h-1.5 rounded-full bg-forest-600 animate-pulse';
-                healthText.textContent = `SIMULATION LAB (${state.simSpeed}x)`;
-
-                switcherBox.className = 'bg-emerald-50 p-1 rounded-xl border border-emerald-200 flex items-center';
-
-                logEvent('INTERFACE', 'Switched to SIMULATION LAB (White & Botanical Green Theme).');
-            } else {
-                // Restore Default Dark Monochromatic Forest & Emerald Green Theme
-                body.classList.remove('theme-sim');
-                simView.classList.add('hidden');
-                liveView.classList.remove('hidden');
-
-                header.className = 'ag-panel rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-all duration-300';
-                headerEmblem.className = 'w-11 h-11 rounded-xl bg-forest-800 border border-forest-500/60 flex items-center justify-center shadow-inner shrink-0 transition-colors';
-                headerEmblemIcon.className = 'w-6 h-6 text-forest-300';
-                headerTitle.className = 'text-lg sm:text-xl font-bold tracking-tight text-forest-100';
-
-                healthPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-forest-800 text-forest-300 border border-forest-600';
-                healthDot.className = 'w-1.5 h-1.5 rounded-full bg-forest-300 animate-pulse';
-                healthText.textContent = 'TELEMETRY ONLINE';
-
-                switcherBox.className = 'bg-forest-950 p-1 rounded-xl border border-forest-700 flex items-center';
-
-                logEvent('INTERFACE', 'Switched to LIVE MONITOR (Monochromatic Dark Green Theme).');
-            }
-
-            startTelemetryLoop();
-            renderAll();
-        }
-
 function renderLiveMonitorCards() {
-            // 1. Temperature Card
+            // Temperature card
             document.getElementById('temp-value').textContent = state.temperature.toFixed(1);
             document.getElementById('temp-min').textContent = `${state.tempMin.toFixed(1)}°C`;
             document.getElementById('temp-max').textContent = `${state.tempMax.toFixed(1)}°C`;
@@ -1061,16 +1040,16 @@ function renderLiveMonitorCards() {
             const tempBadge = document.getElementById('temp-status-badge');
             if (state.temperature < 18) {
                 tempBadge.textContent = 'COOL';
-                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-900 text-forest-300 border border-forest-600';
+                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-900 text-lf-300 border border-lf-600';
             } else if (state.temperature <= state.thresholds.tempTrigger) {
                 tempBadge.textContent = 'OPTIMAL';
-                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-800 text-forest-200 border border-forest-500';
+                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-800 text-lf-200 border border-lf-500';
             } else {
                 tempBadge.textContent = 'HIGH HEAT';
-                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-300 text-forest-950 border border-forest-100 animate-pulse';
+                tempBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-300 text-lf-950 border border-lf-100 animate-pulse';
             }
 
-            // Sparkline SVG
+            // Trend line
             const data = state.tempHistory;
             const width = 280, height = 64, minScale = 10, maxScale = 42, range = maxScale - minScale;
             const points = data.map((val, idx) => {
@@ -1089,15 +1068,15 @@ function renderLiveMonitorCards() {
             document.getElementById('spark-threshold-line').setAttribute('y1', threshY.toFixed(1));
             document.getElementById('spark-threshold-line').setAttribute('y2', threshY.toFixed(1));
 
-            // 2. Tank (Sensor 1) and Plant Container (Sensor 2)
+            // Tank and plant container cards
             const pct = Math.round(state.waterLevel);
             const tankML = Math.round(state.waterLevel / 100 * state.tankCapacityML);
             const low = state.waterLevel <= 15;
             document.getElementById('tank-water-fill').style.height = `${pct}%`;
             document.getElementById('tank-inner-pct').textContent = `${pct}%`;
             document.getElementById('water-liters').textContent = tankML.toLocaleString();
-            const okCls = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-800 text-forest-200 border border-forest-500';
-            const warnCls = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-forest-200 text-forest-950 border border-forest-100 animate-pulse';
+            const okCls = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-800 text-lf-200 border border-lf-500';
+            const warnCls = 'px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-lf-200 text-lf-950 border border-lf-100 animate-pulse';
             const wb = document.getElementById('water-status-badge');
             wb.textContent = low ? 'LOW' : 'NOMINAL';
             wb.className = low ? warnCls : okCls;
@@ -1109,12 +1088,11 @@ function renderLiveMonitorCards() {
             document.getElementById('plant-inner-pct').textContent = `${ppct}%`;
             document.getElementById('plant-ml').textContent = Math.round(state.plantLevel / 100 * state.plantCapacityML);
             document.getElementById('plant-pump-text').textContent = state.pumpMode === 'OFF' ? 'OFF' : PUMP_LABEL[state.pumpMode];
-            document.getElementById('plant-alert-msg').textContent = ppct >= 100 ? 'Container full' : (ppct < 20 ? 'Container low, water the plant' : 'The plant drinks from this container');
             const pb = document.getElementById('plant-status-badge');
             pb.textContent = ppct >= 100 ? 'FULL' : (ppct < 20 ? 'DRY' : 'WATERED');
             pb.className = ppct < 20 ? warnCls : okCls;
 
-            // 3. UV Presence Card
+            // UV card
             const level = state.uvLevel;
             document.getElementById('uv-index-val').textContent = state.uvIndex.toFixed(1);
             document.getElementById('uv-state-label').textContent = level;
@@ -1123,28 +1101,28 @@ function renderLiveMonitorCards() {
             const uvDot = document.getElementById('uv-state-dot');
             const uvTitle = document.getElementById('uv-action-title');
             const uvDesc = document.getElementById('uv-action-desc');
-            const inactiveSeg = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-800 bg-forest-950/70 text-forest-400/50 transition-all';
+            const inactiveSeg = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-800 bg-lf-950/70 text-lf-400/50 transition-all';
 
             document.getElementById('uv-seg-low').className = inactiveSeg;
             document.getElementById('uv-seg-optimal').className = inactiveSeg;
             document.getElementById('uv-seg-high').className = inactiveSeg;
 
             if (level === 'LOW') {
-                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-forest-900 text-forest-300 border-2 border-forest-600';
-                uvDot.className = 'w-3 h-3 rounded-full bg-forest-500';
-                document.getElementById('uv-seg-low').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-500 bg-forest-800 text-forest-200 transition-all';
+                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-lf-900 text-lf-300 border-2 border-lf-600';
+                uvDot.className = 'w-3 h-3 rounded-full bg-lf-500';
+                document.getElementById('uv-seg-low').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-500 bg-lf-800 text-lf-200 transition-all';
                 uvTitle.textContent = 'LOW SOLAR RADIATION';
                 uvDesc.textContent = 'Minimal evapotranspiration. Plant needs less water.';
             } else if (level === 'OPTIMAL') {
-                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-forest-500/20 text-forest-200 border-2 border-forest-400 shadow-[0_0_18px_rgba(69,168,106,0.22)]';
-                uvDot.className = 'w-3 h-3 rounded-full bg-forest-300';
-                document.getElementById('uv-seg-optimal').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-400 bg-forest-700/60 text-forest-100 shadow-sm transition-all';
+                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-lf-500/20 text-lf-200 border-2 border-lf-400 shadow-[0_0_18px_rgba(146,186,51,0.22)]';
+                uvDot.className = 'w-3 h-3 rounded-full bg-lf-300';
+                document.getElementById('uv-seg-optimal').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-400 bg-lf-700/60 text-lf-100 shadow-sm transition-all';
                 uvTitle.textContent = 'PHOTOSYNTHESIS PEAK';
                 uvDesc.textContent = 'Balanced UV presence. Normal plant water demand.';
             } else {
-                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-forest-300 text-forest-950 border-2 border-forest-100 shadow-[0_0_22px_rgba(173,235,195,0.4)]';
-                uvDot.className = 'w-3 h-3 rounded-full bg-forest-950 animate-ping';
-                document.getElementById('uv-seg-high').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-forest-200 bg-forest-300 text-forest-950 shadow-sm transition-all';
+                uvBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-2xl sm:text-3xl font-mono font-bold tracking-wider bg-lf-300 text-lf-950 border-2 border-lf-100 shadow-[0_0_22px_rgba(221,246,162,0.4)]';
+                uvDot.className = 'w-3 h-3 rounded-full bg-lf-950 animate-ping';
+                document.getElementById('uv-seg-high').className = 'py-1.5 px-2 rounded-lg text-center font-mono text-xs font-bold border border-lf-200 bg-lf-300 text-lf-950 shadow-sm transition-all';
                 uvTitle.textContent = 'HIGH UV RADIATION ALERT';
                 uvDesc.textContent = 'Elevated leaf transpiration detected. Plant may need more water.';
             }
